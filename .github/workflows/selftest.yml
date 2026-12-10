@@ -7,12 +7,10 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
-      # tests/run.mjs runs all four fixtures with their expected outcomes and
-      # checks each bad fixture names every error it should. `npm run selftest`
-      # calls the same file, so local and CI self-tests cannot drift.
-      - name: Self-test every fixture
+          node-version: '24'
+      # `npm run selftest` calls the same file, so local and CI runs cannot drift.
+      - name: Self-test the validator and the pre-commit hook
         run: node tests/run.mjs
