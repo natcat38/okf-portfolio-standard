@@ -38,7 +38,7 @@ wasn't.
 ```bash
 node bin/okf-validate.mjs ../rpg-build-optimizer   # one repo
 npm run run-all                                    # every consumer at once
-npm run selftest                                   # the validator's own fixtures
+npm run selftest                                   # the validator and pre-commit hook tests
 ```
 
 The validator accepts a repo root (it finds `knowledge/` inside) or a `knowledge/`
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - uses: natcat38/okf-portfolio-standard@<full commit SHA> # v1.4.0
         with:
           path: .
@@ -74,8 +74,9 @@ never moved.
 ## Adopting in a new repo
 
 1. Copy `templates/` into the new repo as its `knowledge/` bundle starting point.
-2. Add the `.github/workflows/okf.yml` snippet above (from "Validate in CI").
-3. Run the validator locally: `node bin/okf-validate.mjs .`
+2. Add a `FILE-MAP.md` at the repo root (rule 13 in [`STANDARD.md`](STANDARD.md)).
+3. Add the `.github/workflows/okf.yml` snippet above (from "Validate in CI").
+4. Run the validator on it, from this repo: `node bin/okf-validate.mjs ../new-repo`
 
 ## Consumers
 

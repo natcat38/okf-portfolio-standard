@@ -7,6 +7,10 @@ resource: https://example.com/two
 tags: [a
 summary: A: b
 notes: >
+no colon here
+links:
+  - a: b
+aliases: [c: d]
 timestamp: 2026-02-31
 ---
 
